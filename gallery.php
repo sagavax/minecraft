@@ -35,7 +35,7 @@
                     <i class="fas fa-plus" title="Add new gallery" onclick="showNewGalleryForm()"></i>
                 </div>
                 <div class="gallery_view_tabs">
-                    <!-- <button type="button" class="button small_button" name="all_galleris">All</button> -->
+                    <div class="gallery_tab_title">Galleries filter: </div>
                     <button type="button" class="button small_button gallery_tab" name="modpacks_galleries" title="Modpacks">Modpacks</button>
                     <button type="button" class="button small_button gallery_tab" name="vanilla_galleries" title="Vanilla">Vanilla</button>
                     <button type="button" class="button small_button gallery_tab" name="reload_galleries" title="Reload gallery list">Reload</button>

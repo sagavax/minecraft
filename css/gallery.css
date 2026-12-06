@@ -300,6 +300,16 @@ button[name="save_description"] {
     border: 1px #fdf376 solid;
 }
 
+.gallery_tab_title {
+    font-weight: bolder;
+    color: #fdf376;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
 .gallery_tab {
     background-color: white;
     color: #222;
