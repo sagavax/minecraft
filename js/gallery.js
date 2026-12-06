@@ -138,10 +138,8 @@ image_galleries.addEventListener("click", function(event) {
 gallery_wrap.addEventListener("contextmenu", (event) => {
   event.preventDefault(); // riešiš tu
 
-  const target = event.target;
-  if (target.tagName?.toLowerCase() !== "img") return;
-
-  const galleryItem = target.closest(".gallery_item");
+  // celá karta, nie len <img> – nenačítaný obrázok má rozmer 0×0
+  const galleryItem = event.target.closest(".gallery_item");
   if (!galleryItem) return;
 
   const imageId = galleryItem.id;
@@ -152,9 +150,9 @@ gallery_wrap.addEventListener("contextmenu", (event) => {
 gallery_wrap.addEventListener("click", function(event) {
     const target = event.target;
 
-    // Klik na obrázok v galérii
-    if (target.tagName.toLowerCase() === "img") {
-        const galleryItem = target.closest(".gallery_item");
+    // Klik na obrázok (kartu) v galérii
+    const galleryItem = target.closest(".gallery_item");
+    if (galleryItem) {
         const image_id = galleryItem.id;
 
         sessionStorage.setItem("picture_id", image_id);
