@@ -434,7 +434,7 @@ select[name="alert_category"] {
 .modal_add_new_image {
     top: 25%;
     left: 20%;
-    width: 50%;
+    width: 650px;
     height: 300px;
     /* background: #0f2031; */
     border: 1px #fdf376 solid;
