@@ -102,8 +102,8 @@ image_galleries.addEventListener("click", function(event) {
   }
   if (event.target.tagName === "DIV" && event.target.hasAttribute("gallery-id")) {
     const galleryId = event.target.getAttribute("gallery-id");
-    sessionStorage.setItem("galery_id", galleryId);
-    window.location.href = "gallery.php?gallery_id="+galleryId;
+    sessionStorage.setItem("gallery_id", galleryId);
+    ShowImagesByGallery(galleryId);
   } else if (event.target.tagName === "DIV" && event.target.classList.contains("gallery_name")) {
     const nameEl = event.target;
     const galleryId = nameEl.closest(".gallery_list_item").getAttribute("gallery-id");
