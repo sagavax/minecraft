@@ -293,8 +293,11 @@ button[name="save_description"] {
 .gallery_view_tabs {
     width: 100%;
     display: flex;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
     gap: 10px;
+    justify-content: right;
+    padding: 15px;
+    border: 1px #fdf376 solid;
 }
 
 .gallery_tab {
