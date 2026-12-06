@@ -433,15 +433,22 @@ select[name="alert_category"] {
 
 .modal_add_new_image {
     top: 25%;
-    left: 20%;
+    left: 30%;
     width: 650px;
-    height: 300px;
+    height: 350px;
     /* background: #0f2031; */
     border: 1px #fdf376 solid;
     border-radius: 6px;
     flex-direction: column;
     box-sizing: border-box;
     padding:15px;
+}
+
+.new_imagee_header {
+    font-size: 20px;
+    font-weight: bolder;
+    color: #fdf376;
+    margin-bottom: 10px;
 }
 
 .modal_add_new_image input {

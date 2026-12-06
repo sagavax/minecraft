@@ -113,6 +113,7 @@
   </dialog>
 
 <dialog class="modal_add_new_image">
+    <div class="new_imagee_header">Add new image</div>
     <input type="text" name="image_name" placeholder="Picture title" autocomplete="off">
     <input type="text" name="image_url" placeholder="Image URL" autocomplete="off" id="image_url">
     <textarea name="image_description" placeholder="Something about..."></textarea>
