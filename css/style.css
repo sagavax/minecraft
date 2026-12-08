@@ -1433,9 +1433,7 @@ input[name="modpack_index_id"]::placeholder {
 }
 
 
-.video_action button[name="delete_video"]:hover, button[name="remove_from_gallery"]:hover {
-  background:red;
-}
+
 
 .modpack_thumb_action button, button[name="add_modpack"]  {
     background-color: #fdf376;
@@ -2783,41 +2781,6 @@ button[name="add_modpack"] {
     color: #fff;
 }
 
-.video_action span {
-    margin-right: 5px;
-}
-
-.video_action span {
-    height: 35px;
-    width: 35px;
-}
-
-.video_action {
-    /*border-top: 1px #d1d1d1 solid;*/
-    height: 45px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap:5px;
-}
-
-.video_action button {
-    margin-left: 5px;
-    height:100%;
-}
-
-.video_action span a:hover {
-    background: #57b13b;
-    color: #fff;
-    padding-left: 5px;
-    padding-right: 5px;
-}
-
-.video_action span a {
-    display: inline-block;
-    font-weight: bold;
-}
 
 .cat_name, .log_text, .tag_name {
     min-height: 45px;
