@@ -36,7 +36,7 @@ dialog_modpacks.addEventListener("click", function(event){
 
 
 taskTopBarButton.addEventListener("click",function(){
-    document.getElementById("new_task").style.display="none";
+    document.getElementById("new_task").close();
 })
 
 document.querySelector("#new_task form").addEventListener("submit", function(event){

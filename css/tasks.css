@@ -222,7 +222,8 @@
     box-sizing: border-box;
     font-family: 'Noto Sans', sans-serif;
     font-weight: bold;
-    background: #2C2A20;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
 .task_top_bar {
@@ -383,13 +384,24 @@
 
 #new_task, #new_vanilla_task {
     background: #0f2031;
-    display: flex;
     box-sizing: border-box;
     margin-bottom: 10px;
     flex-direction: column;
     border: 1px #fdf376 solid;
     border-radius: 6px;
     padding:15px;
+}
+
+#new_task {
+    width: 50%;
+    height:400px;
+    top:35%;
+    left:25%;
+}
+
+
+#new_vanilla_task {
+   display: flex;
 }
 
 #new_vanilla_task select {
@@ -401,18 +413,25 @@
     padding:10px;
 }
 
-#new_task {
-    display:none;
+#new_task[open] {
+    display: flex;
 }
 
 #new_task form,  #new_vanilla_task form {
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
+    padding: 10px;
 }
 
 #new_task select,  #new_vanilla_task select {
     margin-top: 5px;
     font-family: 'Noto sans',sans-serif;
+     background: #2C2A20;
+     border: 1px #fdf376 solid;
+     border-radius: 5px;
+     margin-top: 5px;
+     margin-bottom: 5px;
 }
 
 .modpack_list_tasks {
@@ -539,10 +558,6 @@
     color: #fff;
 }
 
-#new_task select {
-    background: #eff3f4;
-    border: 1px #d1d1d1 solid;
-}
 
 .new_task_action {
     display: flex;
