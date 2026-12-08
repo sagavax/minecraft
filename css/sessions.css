@@ -300,14 +300,13 @@
     margin-top: 5px;
 }
 
-<<<<<<< HEAD
-
 .session_spawn {
     display: flex;
     align-items: center;
     gap: 5px;
     margin-top: 10px;
-=======
+}
+
 .create_new_seed_wrap {
     flex:1;
     display: none;
@@ -389,5 +388,4 @@
     border-radius: 6px;
     padding: 5px;
     width: 200px;
->>>>>>> 4ba4e3af7aff42cd6b4b10aa8b3f69c565d7f365
 }

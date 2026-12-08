@@ -29,11 +29,7 @@ if (new_session) {
 
         if (button.name === "add_new_session") {
             const modpackId = document.querySelector("select[name='session_modpack_id']").value.trim();
-<<<<<<< HEAD
-            const seed = document.querySelector("select[name='session_seed']").value.trim();
-=======
             const seed = document.querySelector("select[name='seed_list']").value.trim();
->>>>>>> 4ba4e3af7aff42cd6b4b10aa8b3f69c565d7f365
 
             if (modpackId === "") {
                 alert("Please select a modpack.");
