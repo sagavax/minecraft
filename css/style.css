@@ -765,11 +765,12 @@ input::placeholder {
     height: 50px;
     margin-bottom: 20px;
     margin-top: 20px;
-    justify-content: center;
     display: flex;
     align-items: center;
     font-size: 25px;
     font-weight: bold;
+    flex: 1;
+    justify-content: flex-end;
 }
 
 

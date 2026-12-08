@@ -18,6 +18,20 @@
     border: 1px #fdf376 solid;
 }
 
+#new_video input[name="video_title"] {
+    font-weight: bold;
+}
+
+.new_video_submit_wrap {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.new_video_submit_wrap button {
+    border-radius: 5px;
+}
+
 #new_video select {
     height: 50px;
 }
