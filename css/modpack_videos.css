@@ -5,5 +5,157 @@
     padding: 10px;
     box-sizing: border-box;
     border: 1px #d1d1d1 solid;
-    background: #fff;   
+    background: #fff;
+}
+
+
+/* ---- Zoznam videí (prevzaté z videos.css) ---- */
+.videos_list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.video {
+    display: flex;
+    height: 260px;
+    padding: 0;
+    margin-top: 10px;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+}
+
+.video_thunb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 400px;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 10px;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.video_thunb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+.video_list_details {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    border-radius: 0px;
+    box-sizing: border-box;
+    padding-left: 10px;
+}
+
+.video_name {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.video_name span {
+    font-size: 18px;
+    margin-left: 5px;
+}
+
+
+/* ---- Modpack a mody videa ---- */
+.video_modpack_information_wrap {
+    display: flex;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.video_modpack_information_wrap button {
+    border-radius: 5px;
+    min-height: 40px;
+    font-size: large;
+}
+
+.video_modpack_info,
+.video_mods {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.video_modpack_info button {
+    height: 50px;
+}
+
+.video_mods {
+    margin-left: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+
+/* ---- Play tlačidlo ---- */
+.video_banner_list {
+    width: 10%;
+}
+
+.video_action_play {
+    position: relative;
+    height: 100%;
+    width: 10%;
+    background: #fdf376;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.video_play_button {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    border: 6px solid white;
+    background: #fdf376;
+    position: absolute;
+    top: 75px;
+    left: -45px;
+    transition-duration: 0.5s;
+}
+
+.video_play_button:hover {
+    background: #fdf376;
+}
+
+.video_play_button div {
+    color: #fff;
+    font-size: 30px;
+    position: relative;
+    height: 100px;
+    width: 100px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+.video_play_button div a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    height: 100px;
+    width: 100px;
+}
+
+.video_play_button div a i {
+    margin-top: -12px;
+    font-size: 40px;
 }
