@@ -487,6 +487,27 @@
 }
 
 
+.fab.add_task_fab {
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    z-index: 999;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #d23f31;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 0 4px rgb(0 0 0 / 14%), 0 4px 8px rgb(0 0 0 / 28%);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fab.add_task_fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 6px rgb(0 0 0 / 18%), 0 6px 12px rgb(0 0 0 / 32%);
+}
+
 #add_new_task {
     color: #565656;
     font-weight: bold;

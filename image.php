@@ -8,6 +8,7 @@
       <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge">
       <title>Minecraft - image</title>
+      <link rel="stylesheet" href="css/tasks.css?<?php echo time(); ?>">
       <link rel="stylesheet" href="css/style.css?<?php echo time(); ?>">
       <link rel="stylesheet" href="css/message.css?<?php echo time(); ?>">
       <link rel="stylesheet" href="css/gallery.css?<?php echo time(); ?>">

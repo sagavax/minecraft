@@ -41,6 +41,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Minecraft IS</title>
     <link href='https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,700,700italic,400italic' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="../css/tasks.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="../css/style.css?<?php echo time(); ?>">
     <!--<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/../css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous"/> -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/../css/all.min.css">   

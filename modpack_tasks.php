@@ -28,7 +28,7 @@
      }
 
 ?>      
-       <div class="fab fab-icon-holder" onclick="document.getElementById('new_task').style.display='flex';">
+       <div class="fab fab-icon-holder add_task_fab" title="New task" onclick="document.getElementById('new_task').style.display='flex';">
             <i class="fas fa-plus"></i>
         </div>
           
