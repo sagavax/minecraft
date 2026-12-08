@@ -4,6 +4,22 @@
    videos_search.php, videos_modpack_filter.php, etc.)
    ============================================================ */
 
+
+#new_video input[name="video_title"] {
+    font-weight: bold;
+}
+
+.new_video_submit_wrap {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.new_video_submit_wrap button {
+    border-radius: 5px;
+}   
+
+
 /* ---- Tag map panel ---- */
 .video_tags_map_wrap  {
     display: flex;
@@ -727,4 +743,11 @@
 
 .video_action button[name="delete_video"]:hover, button[name="remove_from_gallery"]:hover {
   background:red;
+}
+
+.new_video_submit_wrap {
+   margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
 }

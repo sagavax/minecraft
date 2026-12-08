@@ -2264,19 +2264,7 @@ button[name="add_modpack"] {
     background: #2C2A20;
 }
 
-#new_video input[name="video_title"] {
-    font-weight: bold;
-}
 
-.new_video_submit_wrap {
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-}
-
-.new_video_submit_wrap button {
-    border-radius: 5px;
-}
 
 #new_note form {
     display: flex;
