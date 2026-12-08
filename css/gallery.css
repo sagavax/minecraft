@@ -466,3 +466,8 @@ select[name="alert_category"] {
     font-weight: normal;
 }
 
+
+
+button[name="remove_from_gallery"]:hover {
+    background: red;
+}
