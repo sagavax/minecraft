@@ -159,3 +159,10 @@
     margin-top: -12px;
     font-size: 40px;
 }
+
+.videos_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+}
