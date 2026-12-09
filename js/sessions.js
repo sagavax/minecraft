@@ -3,6 +3,7 @@ const sessions_list = document.querySelector(".sessions_list");
 const sessions_list_wrap = document.querySelector(".sessions_list_wrap");
 const new_session = document.querySelector("#new_session");
 const sessions_view_toggle = document.querySelector(".tab_view_list_grid");
+let sessions_view = "cards";
 
 if (sessions_list_wrap && new_session) {
     sessions_list_wrap.addEventListener("click", function (event) {
@@ -18,10 +19,10 @@ if (sessions_view_toggle) {
         const button = event.target.closest("button");
         if (!button) return;
 
-        sessions_display_as(button.name);
-
         if (button.name === "reload") {
             reloadSessionList();
+        } else {
+            sessions_display_as(button.name);
         }
     });
 }
@@ -104,6 +105,8 @@ if (sessions_list) {
 }
 
 function sessions_display_as(source) {
+    sessions_view = source;
+    if (!document.getElementById("sessions_list")) return;
     const xhttp = new XMLHttpRequest();
     const url = source === "list" ? "game_sessions_display_as_list.php" : "game_sessions_display_as_cards.php";
     xhttp.onreadystatechange = function () {
@@ -122,6 +125,7 @@ function createSession(modpackId, seed, spawnX, spawnY, spawnZ) {
             new_session.close();
             const response = JSON.parse(this.responseText);
             alert("Game session created successfully. Session ID: " + response.session_id);
+            reloadSessionList();
         }
     };
     xhttp.open("POST", "session_create.php", true);
@@ -425,12 +429,5 @@ function createNewSeed(newSeed) {
 
 
 function reloadSessionList() {
-    const xhttp = new XMLHttpRequest();
-    xhttp.onreadystatechange = function () {
-        if (this.readyState == 4 && this.status == 200) {
-            document.getElementById("sessions_list").innerHTML = this.responseText;
-        }
-    };
-    xhttp.open("GET", "game_sessions_display_as_cards.php", true);
-    xhttp.send();
+    sessions_display_as(sessions_view);
 }
