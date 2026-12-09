@@ -19,6 +19,10 @@ if (sessions_view_toggle) {
         if (!button) return;
 
         sessions_display_as(button.name);
+
+        if (button.name === "reload") {
+            reloadSessionList();
+        }
     });
 }
 
@@ -116,7 +120,8 @@ function createSession(modpackId, seed, spawnX, spawnY, spawnZ) {
     xhttp.onreadystatechange = function () {
         if (this.readyState == 4 && this.status == 200) {
             new_session.close();
-            window.location.reload();
+            const response = JSON.parse(this.responseText);
+            alert("Game session created successfully. Session ID: " + response.session_id);
         }
     };
     xhttp.open("POST", "session_create.php", true);
@@ -416,4 +421,16 @@ function createNewSeed(newSeed) {
     xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     const data = "seed=" + encodeURIComponent(newSeed);
     xhttp.send(data);
+}
+
+
+function reloadSessionList() {
+    const xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function () {
+        if (this.readyState == 4 && this.status == 200) {
+            document.getElementById("sessions_list").innerHTML = this.responseText;
+        }
+    };
+    xhttp.open("GET", "game_sessions_display_as_cards.php", true);
+    xhttp.send();
 }

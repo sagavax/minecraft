@@ -8,7 +8,7 @@
     $spawn_y = isset($_POST['spawn_y']) && $_POST['spawn_y'] !== '' ? intval($_POST['spawn_y']) : "NULL";
     $spawn_z = isset($_POST['spawn_z']) && $_POST['spawn_z'] !== '' ? intval($_POST['spawn_z']) : "NULL";
 
-    $sql="INSERT INTO game_sessions (modpack_id, seed, session_spavn_x, session_spavn_y, session_spavn_z, date_created)
+    $sql="INSERT INTO game_sessions (modpack_id, seed, spawn_x, spawn_y, spawn_z, date_created)
           VALUES ($modpack_id, '$seed', $spawn_x, $spawn_y, $spawn_z, now())";
     $result = mysqli_query($link, $sql) or die("MySQLi ERROR: ".mysqli_error($link));
 
@@ -19,5 +19,5 @@
     $sql="INSERT INTO app_log (diary_text, date_added) VALUES ('$diary_text',now())";
     $result = mysqli_query($link, $sql) or die("MySQLi ERROR: ".mysqli_error($link));
 
-    echo $session_id;
+    echo json_encode(["message" => "Game session created successfully.", "session_id" => $session_id]);
 ?>

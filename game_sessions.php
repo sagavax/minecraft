@@ -39,6 +39,7 @@
             <div class="tab_view_list_grid">
                 <button type="button" name="cards" class="button small_button">Grid</button>
                 <button type="button" name="list" class="button small_button">List</button>
+                <button type="button" name="reload" class="button small_button">Reload</button>
             </div>
 
             <div class="sessions_list" id="sessions_list">
