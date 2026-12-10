@@ -1,0 +1,182 @@
+.session {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.basic_session_info {
+    display: flex;
+    flex-direction: column;
+    border: 1px #fdf376 solid;
+    border-radius: 5px;
+    box-sizing: border-box;
+    padding:15px;
+}
+
+#basic_session_info select,
+#basic_session_info input[name="session_seed"] {
+    font-weight: bold;
+}
+
+.session_wall {
+    box-sizing: border-box;
+    margin-top: 30px;
+}
+
+.session_wall_tabs {
+    display: flex;
+    height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    box-sizing: border-box;
+}
+
+.session_wall_tabs button {
+    cursor: pointer;
+    font-weight: bold;
+    flex: 1;
+    height: 80%;
+    border-left: 1px white solid;
+}
+
+.session_wall_tabs button:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.session_wall_tabs button:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.session_wrap {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+}
+
+.session_date_created {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 13px;
+    color: #d1d1d1;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.session_actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.new_session_note, .new_session_task,.new_session_base {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    border: 1px #fdf376 solid;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.new_session_note input, .new_session_task input {
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.new_session_note textarea, .new_session_task textarea {
+    margin-bottom: 10px;
+    resize: none;
+}
+
+.new_session_base {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    border: 1px #fdf376 solid;
+    border-radius: 5px;
+    padding: 15px;
+    gap: 15px;
+}
+
+.new_base_coords {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    margin-top: 15px;
+}
+
+.new_base_coords input {
+    height: 100%;
+}
+
+#nores, #tasks, #bases {
+    display: none;
+}
+
+.session_dashboard {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+}
+
+.session_dashboard_item {
+    flex: 1;
+    display: flex;
+    height: 70px;
+    border: 1px #fdf376 solid;
+    border-radius: 5px;
+    padding: 15px;
+    box-sizing: border-box;
+    gap: 5px;
+}
+
+.session_dashboard_item button {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-weight: bold;
+    border-radius: 0px;
+}
+
+.session_dashboard_item button:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.session_dashboard_item button:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+/* textove tlacitko 80 %, tlacitko s plusom 20 % (flex pomer, aby sa zapocital aj gap) */
+.session_dashboard_item button {
+    box-sizing: border-box;
+    min-width: 0;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.session_dashboard_item button:first-child {
+    width: calc(80% - 2.5px);
+}
+
+.session_dashboard_item button:last-child {
+    width: calc(20% - 2.5px);
+    justify-content: center;
+}
