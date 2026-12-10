@@ -8,5 +8,5 @@
     $sql="UPDATE game_sessions SET seed='$seed' WHERE id=$session_id";
     mysqli_query($link, $sql) or die("MySQLi ERROR: ".mysqli_error($link));
 
-    echo "ok";
+    echo json_encode(["status" => "success", "session_id" => $session_id, "seed" => $seed]);
 ?>
