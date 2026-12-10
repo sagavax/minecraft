@@ -86,6 +86,7 @@
                     </div><!-- new_session_notes -->
 
                     <div class="session_notes_list">
+                        <h3>Notes</h3>
                         <?php
                             $sql="SELECT * from game_session_notes WHERE session_id=$session_id ORDER BY id DESC";
                             $result = mysqli_query($link, $sql) or die("MySQLi ERROR: ".mysqli_error($link));
@@ -122,6 +123,7 @@
                     </div>
 
                     <div class="session_tasks_list">
+                        <h3>Tasks</h3>
                         <?php
                             $sql="SELECT * from game_session_tasks where session_id=$session_id ORDER BY task_id DESC";
                             $result = mysqli_query($link, $sql) or die("MySQLi ERROR: ".mysqli_error($link));
@@ -170,6 +172,7 @@
                     </div><!-- new_session_bases -->
 
                     <div class="session_bases_list"><!-- session_bases_list -->
+                        <h3>Bases</h3>
                         <?php
                             $sql="SELECT * from game_sessions_bases where session_id=$session_id ORDER BY base_id DESC";
                             $result = mysqli_query($link, $sql) or die("MySQLi ERROR: ".mysqli_error($link));
