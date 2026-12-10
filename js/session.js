@@ -31,14 +31,12 @@ session_dashboard.addEventListener('click', (event) => {
 
     const wasOpen = getComputedStyle(panel).display !== 'none';
 
-    // zavri vsetky panely a zrus zvyraznenie tlacitok
+    // zavri vsetky panely
     document.querySelectorAll(PANEL_SELECTOR).forEach(p => p.style.display = 'none');
-    session_dashboard.querySelectorAll('button').forEach(b => b.classList.remove('jade_button'));
 
     // ak bol panel zatvoreny, otvor ho (druhy klik ho len zavrie)
     if (!wasOpen) {
         panel.style.display = 'flex';
-        button.classList.add('jade_button');
     }
 });
 
