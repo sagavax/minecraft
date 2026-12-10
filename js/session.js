@@ -163,11 +163,16 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-// vlozi novu polozku na zaciatok zoznamu a odstrani hlasku "No ... available"
+// vlozi novu polozku na zaciatok zoznamu (pod nadpis) a odstrani hlasku "No ... available"
 function prependToList(listSelector, html) {
     const list = document.querySelector(listSelector);
     list.querySelector('.info_message')?.remove();
-    list.insertAdjacentHTML('afterbegin', html);
+    const heading = list.querySelector(':scope > h3');
+    if (heading) {
+        heading.insertAdjacentHTML('afterend', html);
+    } else {
+        list.insertAdjacentHTML('afterbegin', html);
+    }
 }
 
 function saveSessionNote(noteHeader, noteText) {
