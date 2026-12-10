@@ -4,6 +4,47 @@ const sessions_list_wrap = document.querySelector(".sessions_list_wrap");
 const new_session = document.querySelector("#new_session");
 const sessions_view_toggle = document.querySelector(".tab_view_list_grid");
 let sessions_view = "cards";
+const modal_seed_info = document.querySelector("#modal_seed_info");
+
+
+
+
+modal_seed_info.addEventListener("click", function (event) {
+    if (event.target.tagName === "DIV" && event.target.classList.contains("seed_info_content")) {
+        event.target.contentEditable = true;
+        event.target.focus();
+            event.target.style.backgroundColor = "#0f2031";
+       /*  event.target.style.border = "1px solid #ccc";
+        event.target.style.padding = "15px";
+        event.target.style.borderRadius = "5px"; */
+    }
+});
+
+modal_seed_info.addEventListener("focusout", function (event) {
+    if (event.target.classList.contains("seed_info_content")) {
+        event.target.contentEditable = false;
+        event.target.style.backgroundColor = "#2a4866";
+        // tu mozes ulozit zmenu: event.target.textContent.trim()
+    }
+});
+
+modal_seed_info.addEventListener("click", function (event) {
+    const button = event.target.closest("button");
+    if (button && button.name === "close_seed_info") {
+        modal_seed_info.close();
+    }
+});   
+
+sessions_list.addEventListener("click", function (event) {
+    const seedDiv = event.target.closest(".session_seed");
+    if (seedDiv) {
+        console.log("Seed clicked");
+        const seed = event.target.closest(".session_seed").textContent.trim();
+        const seedInfoContent = document.querySelector(".seed_info_content");
+        seedInfoContent.textContent = seed;
+        modal_seed_info.showModal();
+    }
+}); 
 
 if (sessions_list_wrap && new_session) {
     sessions_list_wrap.addEventListener("click", function (event) {

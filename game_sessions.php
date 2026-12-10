@@ -96,5 +96,11 @@
                  <button type="button" name="move_back" class="button pull-right"><i class="fa fa-arrow-left"></i></button>
               </div>
        </dialog>
+       <dialog id="modal_seed_info">
+           <h3>Seed information:</h3>
+           <div class="seed_info_content"></div>
+           <div class="action">
+              <button type="button" name="close_seed_info" class="button pull-right"><i class="fa fa-times"></i> Close</button>
+           </div>
   </body>
 </html>

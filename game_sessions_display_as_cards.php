@@ -17,7 +17,7 @@
 
             echo "<div class='session_card' session-id='$session_id'>";
                 echo "<div class='session_modpack_name'>$modpack_name</div>";
-                echo "<div class='session_seed'><span class='tooltip' title='Seed'>$seed</span></div>";
+                echo "<div class='session_seed'>$seed</div>";
                 echo "<div class='session_date_created'>".$date_created."</div>";
 
                 echo "<div class='session_basic_info'>";
