@@ -172,42 +172,7 @@
     flex-wrap: wrap;
 }
 
-#basic_session_info select,
-#basic_session_info input[name="session_seed"] {
-    font-weight: bold;
-}
 
-.session_wall {
-    box-sizing: border-box;
-    margin-top: 30px;
-}
-
-.session_wall_tabs {
-    display: flex;
-    height: 60px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    box-sizing: border-box;
-}
-
-.session_wall_tabs button {
-    cursor: pointer;
-    font-weight: bold;
-    flex: 1;
-    height: 80%;
-    border-left: 1px white solid;
-}
-
-.session_wall_tabs button:first-child {
-    border-top-left-radius: 6px;
-    border-bottom-left-radius: 6px;
-}
-
-.session_wall_tabs button:last-child {
-    border-top-right-radius: 6px;
-    border-bottom-right-radius: 6px;
-}
 
 #notes, #tasks, #bases {
     flex-direction: column;

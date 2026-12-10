@@ -124,7 +124,7 @@
     height: 100%;
 }
 
-#nores, #tasks, #bases {
+#notes, #tasks, #bases {
     display: none;
 }
 
@@ -173,10 +173,10 @@
 }
 
 .session_dashboard_item button:first-child {
-    width: calc(80% - 2.5px);
+    width: calc(90% - 2.5px);
 }
 
 .session_dashboard_item button:last-child {
-    width: calc(20% - 2.5px);
+    width: calc(10% - 2.5px);
     justify-content: center;
 }

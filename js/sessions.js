@@ -472,3 +472,12 @@ function createNewSeed(newSeed) {
 function reloadSessionList() {
     sessions_display_as(sessions_view);
 }
+
+
+function updateSEssionSeed(sessionId, seed) {
+    const xhttp = new XMLHttpRequest();
+    xhttp.open("POST", "session_seed_update.php", true);
+    xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    const data = "session_id=" + encodeURIComponent(sessionId) + "&seed=" + encodeURIComponent(seed);
+    xhttp.send(data);
+}
