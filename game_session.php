@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="css/session.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <link href='https://fonts.googleapis.com/css?family=Noto+Sans:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-    <script type="text/javascript" src="js/session.js" defer></script>
+    <script type="text/javascript" src="js/session.js?<?php echo time(); ?>" defer></script>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   </head>
   <body>
@@ -64,26 +64,27 @@
 
                 <div class="session_dashboard">
                     <div class="session_dashboard_item">
-                            <button class="button rounded_button" name="new_session_note">notes</button>
+                            <button class="button rounded_button" name="session_notes">notes</button>
                             <button class="button rounded_button" name="new_session_note" title="New note"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="session_dashboard_item">
-                        <button class="button rounded_button" name="new_session_task">tasks</button>
+                        <button class="button rounded_button" name="session_tasks">tasks</button>
                         <button class="button rounded_button" name="new_session_task" title="New task"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="session_dashboard_item">
-                        <button class="button rounded_button" name="new_session_base">bases</button>
+                        <button class="button rounded_button" name="session_bases">bases</button>
                         <button class="button rounded_button" name="new_session_base" title="New base"><i class="fas fa-plus"></i></button>
                     </div>
                 </div><!-- session_daashboard -->
 
-                <div id="notes"><!-- notes -->
-                    <div class="new_session_note">
-                        <h3>New note</h3>
-                        <input type="text" id="session_note_header" value="" autocomplete="off" spellcheck="false" placeholder="note title...">
-                        <textarea id="session_note_text" placeholder="note text..."></textarea>
-                        <button class="button rounded_button" name="new_session_note">New note</button>
-                    </div>
+                
+                    <div class="new_session_notes">
+                            <h3>New note</h3>
+                            <input type="text" id="session_note_header" value="" autocomplete="off" spellcheck="false" placeholder="note title...">
+                            <textarea id="session_note_text" placeholder="note text..."></textarea>
+                            <button class="button rounded_button" name="new_session_note">New note</button>
+                    </div><!-- new_session_notes -->
+
                     <div class="session_notes_list">
                         <?php
                             $sql="SELECT * from game_session_notes WHERE session_id=$session_id ORDER BY id DESC";
@@ -106,10 +107,10 @@
                             }
                         ?>
                     </div><!-- session_notes_list -->
-                </div><!-- notes -->
+                
 
-                <div id="tasks"><!-- tasks -->
-                    <div class="new_session_task">
+               
+                    <div class="new_session_tasks">
                         <h3>New task</h3>
                         <textarea id="session_task_text" placeholder="task text..."></textarea>
                         <select id="session_task_priorita">
@@ -119,6 +120,7 @@
                         </select>
                         <button class="button rounded_button" name="new_session_task">New task</button>
                     </div>
+
                     <div class="session_tasks_list">
                         <?php
                             $sql="SELECT * from game_session_tasks where session_id=$session_id ORDER BY task_id DESC";
@@ -151,10 +153,10 @@
                             }
                         ?>
                     </div><!-- session_tasks_list -->
-                </div><!-- tasks -->
+               
 
-                <div id="bases"><!-- bases -->
-                    <div class="new_session_base">
+                
+                    <div class="new_session_bases">
                         <h3>New base</h3>
                         <div class="new_base_name">
                             <input type="text" id="session_base_name" placeholder="Base name" autocomplete="off">
@@ -165,8 +167,9 @@
                             <input type="text" id="session_base_coord_z" placeholder="Z" autocomplete="off">
                             <button class="button rounded_button" name="new_session_base">New base</button>
                         </div><!-- new_base_coords -->
-                    </div>
-                    <div class="session_bases_list">
+                    </div><!-- new_session_bases -->
+
+                    <div class="session_bases_list"><!-- session_bases_list -->
                         <?php
                             $sql="SELECT * from game_sessions_bases where session_id=$session_id ORDER BY base_id DESC";
                             $result = mysqli_query($link, $sql) or die("MySQLi ERROR: ".mysqli_error($link));
@@ -189,7 +192,7 @@
                             }
                         ?>
                     </div><!-- session_bases_list -->
-                </div><!-- bases -->
+                
 
             </div><!-- session_wall -->
 

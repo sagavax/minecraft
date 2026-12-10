@@ -124,8 +124,24 @@
     height: 100%;
 }
 
-#notes, #tasks, #bases {
+.new_session_notes, .new_session_tasks, .new_session_bases, .session_notes_list, .session_tasks_list, .session_bases_list {
     display: none;
+    flex-direction: column;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 15px;
+    border: 1px #fdf376 solid;
+    border-radius: 5px;
+}
+
+.new_session_notes input, .new_session_tasks input, .new_session_bases input, .session_notes_list, .session_tasks_list, .session_bases_list {
+    margin-top:5px;
+    margin-bottom: 10px;
+}
+
+.new_session_notes textarea, .new_session_tasks textarea, .new_session_bases textarea, .session_notes_list, .session_tasks_list, .session_bases_list {
+    margin-bottom: 10px;
+    resize: none;
 }
 
 .session_dashboard {
