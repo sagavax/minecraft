@@ -102,5 +102,6 @@
            <div class="action">
               <button type="button" name="close_seed_info" class="button pull-right"><i class="fa fa-times"></i> Close</button>
            </div>
+       </dialog>
   </body>
 </html>
