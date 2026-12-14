@@ -10,6 +10,7 @@
       <title>Minecraft - image</title>
       <link rel="stylesheet" href="css/tasks.css?<?php echo time(); ?>">
       <link rel="stylesheet" href="css/style.css?<?php echo time(); ?>">
+      <link rel="stylesheet" href="css/videos.css?<?php echo time(); ?>">
       <link rel="stylesheet" href="css/message.css?<?php echo time(); ?>">
       <link rel="stylesheet" href="css/gallery.css?<?php echo time(); ?>">
       <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.1/css/all.css">

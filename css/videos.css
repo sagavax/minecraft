@@ -751,3 +751,233 @@
     display: flex;
     justify-content: flex-end;
 }
+
+
+.video_player {
+    /*margin-top: 30px;*/
+    padding-top: 56.25%;
+    /* 16:9*/
+    position: relative;
+}
+
+.video_player iframe {
+    border: 0;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+.video_info, .picture_info {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.video_info span {
+    margin-right: 5px;
+    display: flex;
+    align-items: center;
+}
+
+#video_title {
+    font-weight: bold;
+}
+
+
+.videos_tags_wrap {
+    height: 35px;
+}
+
+.video_details,
+.video_comments_wrap,
+#video_comments,
+.comment_wrap
+{
+    width: 100%;
+    min-height: auto;
+    /*background: #fff;*/
+    /*border: 1px #d1d1d1 solid;*/
+    box-sizing: border-box;
+    padding: 5px;
+    float: left;
+}
+
+.video_comments_title {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    height:45px;
+    padding:5px;
+    padding-right: 10px;
+    justify-content: flex-end;
+
+    /* margin-bottom: 10px */
+}
+
+
+.video_comments, .picture_comments {
+    padding-left: 20px;
+    
+    /*border-left: 2px solid #2ecc71*/
+}
+
+/* .video_tags_map_wrap, .video_tags_map_header, .video_tags_map — moved to videos.css */
+
+
+
+  
+
+   .video_tags_map_wrap input, .image_tags_map input {
+    margin-bottom: 10px;
+   }
+
+   .comment {
+    flex-direction: column;
+    display: flex;
+    min-height: 70px;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+    border: 1px #d1d1d1 solid;
+    box-sizing: border-box;
+    padding: 10px;
+    background-color: #2a4866;
+    position: relative;
+    flex-wrap: wrap;
+    word-break: break-word;
+}
+
+.comment_text {
+    width:100%;
+}
+
+.comment_footer {
+    display: flex;
+    height:45px;
+    justify-content: flex-end;
+    width:100%
+}
+
+.comment_footer button {
+    height: 35px;
+    width: 35px;
+    border-radius: 5px;
+}
+
+.comment:before {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 3px #2ecc71 solid;
+    background: #fff;
+    /* top: 30%;*/
+    top: -13px;
+    left: -30px;
+    position: absolute;
+}
+
+.comment input {
+    width: 100%;
+}
+
+#comment_form {
+    width: 100%;
+}
+
+.new_comment {
+    display: flex;
+    margin-bottom: 20px;
+    margin-left:15px;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+.comment_delete {
+    height: 35px;
+   width: 35px;
+    border: 1px #2ecc71 solid;
+    background-color: #2ecc71;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.new_comment input {
+    border: 1px #d1d1d1 solid;
+    width: 95%;
+}
+
+.new_comment button {
+    font-size: 24px;
+    padding: 3px 14px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    width: 50px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.new_comment button:active {
+    outline: none;
+    opacity: 0.8;
+}
+
+.video_comments ul,
+#video_comments ul {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    list-style: none;
+}
+
+.video_comments ul li,
+#video_comments ul li {
+    width: 100%;
+}
+
+.date_ago {
+    width: 20%;
+}
+
+.comment:after {
+    content: "";
+    width: 3px;
+    height: 100%;
+    background: #2ecc71;
+    position: absolute;
+    /*top: 63%;*/
+    top: 0px;
+    left: -1.5rem;
+    /* z-index: -1;*/
+}
+
+.comment:last-child:after {
+    content: none;
+}
+
+
+.comments_wrapper {
+    width: 100%;
+    border: 1px #fdf376 solid;
+    margin-top: 20px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
