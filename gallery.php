@@ -13,6 +13,7 @@
     <title>Minecraft IS</title>
     <link rel="stylesheet" href="css/tasks.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="css/style.css?<?php echo time(); ?>">
+    <link rel="stylesheet" href="css/videos.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="css/gallery.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="css/message.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">

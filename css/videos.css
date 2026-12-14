@@ -797,7 +797,8 @@
 .video_details,
 .video_comments_wrap,
 #video_comments,
-.comment_wrap
+.comment_wrap,
+.new_comment
 {
     width: 100%;
     min-height: auto;
