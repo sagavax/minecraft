@@ -26,7 +26,7 @@ picture_modpacks.addEventListener("click", function(event){
         const modal = document.querySelector('.modal_change_modpack');
         const inner = document.querySelector('.inner_change_modpack_layer');
         const innerHeight = inner.offsetHeight;
-        modal.style.height = (innerHeight + 50) + 'px';
+        modal.style.height = (innerHeight + 150) + 'px';
       }
     }  else if (event.target.name==="change_gallery"){
       modal_change_gallery.show();
