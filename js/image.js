@@ -96,7 +96,7 @@ images_tags.addEventListener("click", function(event){
 modal_new_tags.addEventListener("click", function(event) {
   if (event.target.tagName === "BUTTON" && event.target.name == "add_new_tag") {
     // Získaj existujúce tagy zo stránky
-    const existingTags = document.querySelector(".images_tags").getAttribute("tag-list");
+    const existingTags = document.querySelector(".image_detail_tags").getAttribute("tag-list");
     
     // Preveď existujúce tagy na pole
     var tagsArray = existingTags ? JSON.parse(existingTags) : [];
@@ -120,7 +120,7 @@ modal_new_tags.addEventListener("click", function(event) {
       tagsArray.push(newTag);
 
       // Ulož nový zoznam tagov späť do atribútu
-      document.querySelector(".images_tags").setAttribute("tag-list", JSON.stringify(tagsArray));
+      document.querySelector(".image_detail_tags").setAttribute("tag-list", JSON.stringify(tagsArray));
 
       // (Voliteľné) Ak chceš zmeniť stav na serveri alebo niečo podobné:
       // saveNewTagsToServer(tagsArray);
