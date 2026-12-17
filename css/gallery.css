@@ -526,3 +526,39 @@ button[name="remove_from_gallery"]:hover {
     border-radius: 5px;
     cursor: pointer;
 }
+
+.gallery_search {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.gallery_search_title {
+    font-weight: bolder;
+    color: #fdf376;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.gallery_search_input_wrap {
+    width: 100%;
+    border-radius: 5px;
+    border: 1px #fdf376 solid;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.gallery_search_input_wrap input {
+    margin-top: 0;
+}
