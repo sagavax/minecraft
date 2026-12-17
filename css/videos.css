@@ -831,107 +831,10 @@
 
 /* .video_tags_map_wrap, .video_tags_map_header, .video_tags_map — moved to videos.css */
 
-
-
-  
-
    .video_tags_map_wrap input, .image_tags_map input {
     margin-bottom: 10px;
    }
 
-   .comment {
-    flex-direction: column;
-    display: flex;
-    min-height: 70px;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 10px;
-    border: 1px #d1d1d1 solid;
-    box-sizing: border-box;
-    padding: 10px;
-    background-color: #2a4866;
-    position: relative;
-    flex-wrap: wrap;
-    word-break: break-word;
-}
-
-.comment_text {
-    width:100%;
-}
-
-.comment_footer {
-    display: flex;
-    height:45px;
-    justify-content: flex-end;
-    width:100%
-}
-
-.comment_footer button {
-    height: 35px;
-    width: 35px;
-    border-radius: 5px;
-}
-
-.comment:before {
-    content: "";
-    display: block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 3px #2ecc71 solid;
-    background: #fff;
-    /* top: 30%;*/
-    top: -13px;
-    left: -30px;
-    position: absolute;
-}
-
-.comment input {
-    width: 100%;
-}
-
-#comment_form {
-    width: 100%;
-}
-
-.new_comment {
-    display: flex;
-    margin-bottom: 20px;
-    margin-left:15px;
-    gap: 10px;
-    box-sizing: border-box;
-    padding: 15px;
-}
-
-.comment_delete {
-    height: 35px;
-   width: 35px;
-    border: 1px #2ecc71 solid;
-    background-color: #2ecc71;
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
-}
-
-.new_comment input {
-    border: 1px #d1d1d1 solid;
-    width: 95%;
-}
-
-.new_comment button {
-    font-size: 24px;
-    padding: 3px 14px;
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
-    width: 50px;
-    margin-left: 5px;
-    cursor: pointer;
-}
 
 .new_comment button:active {
     outline: none;
@@ -953,32 +856,4 @@
 
 .date_ago {
     width: 20%;
-}
-
-.comment:after {
-    content: "";
-    width: 3px;
-    height: 100%;
-    background: #2ecc71;
-    position: absolute;
-    /*top: 63%;*/
-    top: 0px;
-    left: -1.5rem;
-    /* z-index: -1;*/
-}
-
-.comment:last-child:after {
-    content: none;
-}
-
-
-.comments_wrapper {
-    width: 100%;
-    border: 1px #fdf376 solid;
-    margin-top: 20px;
-    border-radius: 5px;
-    box-sizing: border-box;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
 }
