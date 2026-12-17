@@ -62,16 +62,23 @@
     display: flex;
     height:45px;
     justify-content: flex-end;
-    width:100%
+    width:100%;
+    position: relative;
 }
 
 .comment_footer button {
-    height: 35px;
-    width: 35px;
+    height: 25px;
+    width: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     border-radius: 5px;
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
 }
 
-.comment:before {
+/* .comment:before {
     content: "";
     display: block;
     width: 10px;
@@ -79,11 +86,10 @@
     border-radius: 50%;
     border: 3px #2ecc71 solid;
     background: #fff;
-    /* top: 30%;*/
-    top: -13px;
+     top: -13px;
     left: -30px;
     position: absolute;
-}
+} */
 
 .comment input {
     width: 100%;
@@ -94,22 +100,20 @@
 }
 
 
-.comment:after {
+/* .comment:after {
     content: "";
     width: 3px;
     height: 100%;
     background: #2ecc71;
     position: absolute;
-    /*top: 63%;*/
     top: 0px;
     left: -1.5rem;
-    /* z-index: -1;*/
 }
 
 .comment:last-child:after {
     content: none;
 }
-
+ */
 
 .comments_wrapper {
     width: 100%;
