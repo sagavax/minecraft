@@ -10,12 +10,32 @@ const modal_change_modpack = document.querySelector(".modal_change_modpack");
 const modal_change_gallery = document.querySelector(".modal_change_gallery");
 const modal_change_gallery_input = document.querySelector(".modal_change_gallery input");
 const modal_change_gallery_close_button = document.querySelector(".modal_change_gallery button[name='close_gallery_modal']");
+const image_add_comment = document.querySelector(".image_add_comment");
 //
 sessionStorage.setItem("picture_id",imageId);
+
+
+image_add_comment.addEventListener("click", function(event){
+  if(event.target.tagName==="BUTTON" && event.target.name==="close_comment_modal"){
+    document.querySelector(".image_add_comment").close();
+  } else if(event.target.tagName==="BUTTON" && event.target.name==="save_comment"){
+    const comment_input = image_add_comment.querySelector("input[name='comment_text']");
+    const comment_text = getCommentText(comment_input);
+    if (comment_text === null) return;
+    if (AddComment(sessionStorage.getItem("picture_id"), comment_text)) {
+      comment_input.value = "";
+      image_add_comment.close();
+    }
+  }
+});
+
+
 
 modal_change_gallery_close_button.addEventListener("click", function(event){
   document.querySelector(".modal_change_gallery").close();
 })
+
+
 
 
 picture_modpacks.addEventListener("click", function(event){
@@ -235,41 +255,42 @@ image_name_div.addEventListener("blur", function () {
 
 
 
-   function AddComment() {
-     var comment_input = document.querySelector(".new_comment input");
-      var comment_text = comment_input.value;
-   
-      if(comment_text===""){
-        alert("Please enter any comment");
-        comment_input.style.border = "2px solid red";
-         
+  // Validate the comment input; highlights it red and returns null when empty
+  function getCommentText(comment_input) {
+    var comment_text = comment_input.value.trim();
+    if (comment_text === "") {
+      alert("Please enter any comment");
+      comment_input.style.border = "2px solid red";
       setTimeout(() => {
         comment_input.style.border = "1px solid #d1d1d1";
       }, 2000);
+      return null;
+    }
+    return comment_text;
+  }
 
-       return false;
-      } else {
-    
+   function AddComment(image_id, comment_text) {
+      if (!image_id || !comment_text) {
+        return false;
+      }
+
       var xhttp = new XMLHttpRequest();
       xhttp.onreadystatechange = function() {
          if (this.readyState == 4 && this.status == 200) {
             alert("Komment bol vytvoreny!");
             countComments();
-            //div_delete = querySelectorAll()
-            //reload_comments();
           }
         };
-      var image_id = sessionStorage.getItem("picture_id"); //get image idd  
-      data = "comment_text="+decodeURIComponent(comment_text)+ "&image_id="+decodeURIComponent(image_id);
+      var data = "comment_text="+encodeURIComponent(comment_text)+ "&image_id="+encodeURIComponent(image_id);
       xhttp.open("POST", "image_comment_create.php", true);
       xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
       xhttp.send(data);
       var comments = document.getElementById("comments");
       var div_comment = document.createElement("div");
       div_comment.classList.add("comment");
-      
+
       // Fetch the maximum comment ID from the server
-      fetch("picture_get_max_comment_id.php?picture_id=" + image_id)
+      fetch("picture_get_max_comment_id.php?picture_id=" + encodeURIComponent(image_id))
           .then(response => response.json())
           .then(data => {
              
@@ -303,16 +324,12 @@ image_name_div.addEventListener("blur", function () {
 
             // Append the complete comment div to the comments section
             comments.appendChild(div_comment);
-
-            // Clear the comment input field after adding the comment
-            comment_input.value = "";
                 })
           .catch(error => {
               console.error("Error fetching max comment ID:", error);
           });
-      
-      //div_del_comment.onclick = function(){ alert(this.getAttribute("data-id"));};
-    }
+
+      return true;
       }
 
   function reload_comments() {
@@ -589,7 +606,12 @@ function removeImageFromGallery(imageId) {
 }
 
 document.querySelector("button[name='add_comment']").addEventListener("click", function() {
-  AddComment();
+  const comment_input = document.querySelector(".new_comment input");
+  const comment_text = getCommentText(comment_input);
+  if (comment_text === null) return;
+  if (AddComment(sessionStorage.getItem("picture_id"), comment_text)) {
+    comment_input.value = "";
+  }
 });
 
 function go_back(){

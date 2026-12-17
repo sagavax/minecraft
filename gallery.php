@@ -82,16 +82,15 @@
 </html>
 
 
-<!-- <dialog class="image_full_view">
-    <div class="image-name"></div>
-    <div class="image-container">
-            <img src="">
-    </div>   
-    <div class="input-container">
-        <input type="text" placeholder="write comment here"><button type='button' name="add_comment" class="button small_button" onclick="addComment(); return false;"><i class='fa fa-plus'></i></button>
+<dialog class="image_add_comment">
+    <div class="modal_new_comment_wrap">
+        <input type="text" placeholder="write comment here" autocomplete="off" name="comment_text">
      </div>
-      <div class="image_comments"></div>
-</dialog> -->
+      <div class="image_comments_actions">
+        <button type='button' name="close_comment_modal" class="button small_button"><i class='fa fa-times'></i></button>
+        <button type='button' name="save_comment" class="button small_button"><i class='fa fa-save'></i></button>
+    </div>
+</dialog>
 
  <dialog class="modal_new_gallery">
     <div class="inner_new_gallery_layer">
