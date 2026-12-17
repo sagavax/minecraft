@@ -10,32 +10,14 @@ const modal_change_modpack = document.querySelector(".modal_change_modpack");
 const modal_change_gallery = document.querySelector(".modal_change_gallery");
 const modal_change_gallery_input = document.querySelector(".modal_change_gallery input");
 const modal_change_gallery_close_button = document.querySelector(".modal_change_gallery button[name='close_gallery_modal']");
-const image_add_comment = document.querySelector(".image_add_comment");
+
 //
 sessionStorage.setItem("picture_id",imageId);
-
-
-image_add_comment.addEventListener("click", function(event){
-  if(event.target.tagName==="BUTTON" && event.target.name==="close_comment_modal"){
-    document.querySelector(".image_add_comment").close();
-  } else if(event.target.tagName==="BUTTON" && event.target.name==="save_comment"){
-    const comment_input = image_add_comment.querySelector("input[name='comment_text']");
-    const comment_text = getCommentText(comment_input);
-    if (comment_text === null) return;
-    if (AddComment(sessionStorage.getItem("picture_id"), comment_text)) {
-      comment_input.value = "";
-      image_add_comment.close();
-    }
-  }
-});
-
 
 
 modal_change_gallery_close_button.addEventListener("click", function(event){
   document.querySelector(".modal_change_gallery").close();
 })
-
-
 
 
 picture_modpacks.addEventListener("click", function(event){

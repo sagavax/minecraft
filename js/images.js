@@ -18,6 +18,23 @@ const modal_new_gallery_input = document.querySelector(".modal_new_gallery input
 const modal_new_gallery_textarea = document.querySelector(".modal_new_gallery textarea[name='gallery_description']");
 const modal_new_gallery_select = document.querySelector(".modal_new_gallery select[name='gallery_category']");
 const image_galleries_list = document.querySelector(".image_galleries_list");
+const image_add_comment = document.querySelector(".image_add_comment");
+
+
+image_add_comment.addEventListener("click", function(event){
+  if(event.target.tagName==="BUTTON" && event.target.name==="close_comment_modal"){
+    document.querySelector(".image_add_comment").close();
+  } else if(event.target.tagName==="BUTTON" && event.target.name==="save_comment"){
+    const comment_input = image_add_comment.querySelector("input[name='comment_text']");
+    const comment_text = getCommentText(comment_input);
+    if (comment_text === null) return;
+    if (AddComment(sessionStorage.getItem("picture_id"), comment_text)) {
+      comment_input.value = "";
+      image_add_comment.close();
+    }
+  }
+});
+
 
 
 
