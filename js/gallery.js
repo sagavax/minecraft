@@ -135,6 +135,46 @@ image_galleries.addEventListener("click", function(event) {
 });
 
 
+const image_add_comment = document.querySelector(".image_add_comment");
+
+function openAddCommentModal(imageId) {
+  if (!image_add_comment) return;
+  image_add_comment.setAttribute("image-id", imageId);
+  const input = image_add_comment.querySelector("input[name='comment_text']");
+  input.value = "";
+  image_add_comment.showModal();
+  input.focus();
+}
+
+function saveCommentFromModal() {
+  const input = image_add_comment.querySelector("input[name='comment_text']");
+  const commentText = input.value.trim();
+  if (commentText === "") {
+    input.style.border = "2px solid red";
+    setTimeout(() => { input.style.border = ""; }, 2000);
+    return;
+  }
+  addComment(image_add_comment.getAttribute("image-id"), commentText);
+  input.value = "";
+  image_add_comment.close();
+}
+
+if (image_add_comment) {
+  image_add_comment.addEventListener("click", function(event) {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.name === "close_comment_modal") {
+      image_add_comment.close();
+    } else if (button.name === "save_comment") {
+      saveCommentFromModal();
+    }
+  });
+
+  image_add_comment.querySelector("input[name='comment_text']").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") saveCommentFromModal();
+  });
+}
+
 gallery_wrap.addEventListener("contextmenu", (event) => {
   event.preventDefault(); // riešiš tu
 
@@ -328,15 +368,13 @@ function stripiHtml(text) {
 }
 
 function addComment(imageId, commentText){
-  console.log(imageId);
    var xhttp = new XMLHttpRequest();
    xhttp.onreadystatechange = function() {
       if (this.readyState == 4 && this.status == 200) {
           ShowMessage("Comment added successfully!");
-         document.querySelector(".modal_add_new_comment").close();
       }
      };
-   data = "image_id="+imageId+"&comment_text="+commentText;
+   var data = "image_id="+encodeURIComponent(imageId)+"&comment_text="+encodeURIComponent(commentText);
    xhttp.open("POST", "image_comment_add.php", true);
    xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
    xhttp.send(data);
@@ -436,84 +474,6 @@ function stripiHtml(text) {
     div.innerHTML = text;
     return div.textContent || div.innerText || "";
 }
-
- function addComment() {
-      var commentText = document.querySelector(".input-container input").value;
-      var comment_text = encodeURIComponent(commentText);
-      if (comment_text === "") {
-        alert("Please enter any comment");
-        document.querySelector(".input-container input").style.border = "3px solid red";
-        setTimeout(() => {
-          document.querySelector(".input-container input").style.border = "1px solid #d1d1d1";
-        }, 2000);
-        return false;
-      } else {
-        var xhttp = new XMLHttpRequest();
-      xhttp.onreadystatechange = function() {
-         if (this.readyState == 4 && this.status == 200) {
-            alert("Komment bol vytvoreny!");
-            count_comments();
-            //div_delete = querySelectorAll()
-            //reload_comments();
-          }
-        };
-      var image_id = sessionStorage.getItem("picture_id"); //get image idd  
-      data = "commentText="+decodeURIComponent(comment_text)+ "&image_id="+decodeURIComponent(image_id);
-      xhttp.open("POST", "image_comment_create.php", true);
-      xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-      xhttp.send(data);
-
-      var comments = document.getElementById("image_comments");
-      var div_comment = document.createElement("div");
-      div_comment.classList.add("comment");
-      
-      // Fetch the maximum comment ID from the server
-      fetch("picture_get_max_comment_id.php?picture_id=" + image_id)
-          .then(response => response.json())
-          .then(data => {
-             
-      // Set the 'data-id' attribute of the 'div_comment' element to the fetched data (max comment ID)
-            div_comment.setAttribute("data-id", data);
-
-            // Create a new div element to wrap the comment text
-            var divCommentWrap = document.createElement("div");
-            // Add the class 'comment_text' to the newly created div
-            divCommentWrap.classList.add("comment_text");
-            // Append the comment text wrapper to the main comment div
-            div_comment.appendChild(divCommentWrap);
-            // Set the text content of the comment text wrapper to the provided comment text
-            divCommentWrap.textContent = comment_text;
-
-            // Create a new div element to wrap the footer of the comment (e.g., for action buttons)
-            var divFooterWrap = document.createElement("div");
-            // Add the class 'comment_footer' to the footer wrapper
-            divFooterWrap.classList.add("comment_footer");
-            // Append the footer wrapper to the main comment div
-            div_comment.appendChild(divFooterWrap);
-
-            // Create a button element for removing the comment
-            var btnRemoveComment = document.createElement("button");
-            // Add the classes 'button' and 'small_button' to the remove button
-            btnRemoveComment.classList.add("button", "small_button");
-            // Set the inner HTML of the remove button to an icon (font-awesome times icon)
-            btnRemoveComment.innerHTML = "<i class='fa fa-times'></i>";
-            // Append the remove button to the footer wrapper
-            divFooterWrap.appendChild(btnRemoveComment);
-
-            // Append the complete comment div to the comments section
-            comments.appendChild(div_comment);
-
-            // Clear the comment input field after adding the comment
-            comment_input.value = "";
-                })
-          .catch(error => {
-              console.error("Error fetching max comment ID:", error);
-          });
-          
-      }
-      
-      //div_del_comment.onclick = function(){ alert(this.getAttribute("data-id"));};
-    }
 
 
 function createNewGallery(){
@@ -654,7 +614,7 @@ function CreateContextMenu(event, imageId) {
   const menu = document.createElement("div");
   menu.className = "custom-context-menu";
   
-  const options = ["View", "Delete", "Add to gallery", "Delete from gallery"];
+  const options = ["View", "Add comment", "Delete", "Add to gallery", "Delete from gallery"];
   
   options.forEach(label => {
     const item = document.createElement("div");
@@ -665,6 +625,8 @@ function CreateContextMenu(event, imageId) {
       if (label === "View") {
         sessionStorage.setItem("picture_id", imageId);
         window.location.href = `image.php?image_id=${imageId}`;
+      } else if (label === "Add comment") {
+        openAddCommentModal(imageId);
       } else if (label === "Delete") {
         removeImage(imageId);
       } else if (label === "Add to gallery") {
