@@ -7,3 +7,4 @@ includes/dbconnect.php
 .phpunit.result.cache
 .vscode/settings.json
 includes/dbconnect.php
+.claude/settings.local.json
