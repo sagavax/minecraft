@@ -566,3 +566,56 @@ button[name="remove_from_gallery"]:hover {
 .picture_info {
     width: 100%;
 }
+
+.modal_change_image_name {
+    top:20%;
+    left:35%;
+    height:200px;
+    width:50%;
+    background-color: #0f2031;
+    box-sizing: border-box;
+    padding:15px;
+}
+
+.change_image_name_wrap {
+    display: flex;
+    height: 100%;
+    width:100%;
+    flex-direction: column; 
+}
+
+.change_image_name_header {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.change_image_name_wrap input {
+    width: 100%;
+    font-size: 18px;
+    padding: 14px 16px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border: 1px #fdf376 solid;
+    border-radius: 5px;
+}
+
+.modal_change_image_name .action {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    padding: 15px;
+    height:60px;
+    }
+
+    .modal_change_image_name .action button {
+        background-color: #fdf376;
+        color: #0f2031;
+        font-weight: bolder;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }

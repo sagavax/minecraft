@@ -12,13 +12,34 @@ const modal_new_gallery = document.querySelector(".modal_new_gallery");
 const modal_new_gallery_input = document.querySelector(".modal_new_gallery input[name='gallery_name']");
 const modal_new_gallery_textarea = document.querySelector(".modal_new_gallery textarea[name='gallery_description']");
 const modal_new_gallery_select = document.querySelector(".modal_new_gallery select[name='gallery_category']");
-
+const modal_change_image_name = document.querySelector(".modal_change_image_name");
+const modal_change_image_name_input = document.querySelector(".modal_change_image_name input");
 //const add_new_image = document.querySelector(".add_new_image");
 const image_url_input = document.querySelector(".add_new_image input[name='image_url']");
-
 const image_galleries = document.querySelector(".image_galleries");
-
 const modal_add_new_image = document.querySelector(".modal_add_new_image");
+
+// ID galerie, ktorej obrazky su prave zobrazene; null = zobrazene vsetky obrazky
+let currentGalleryId = null;
+
+if(modal_change_image_name){
+  modal_change_image_name.addEventListener("click", function(event){
+    const button = event.target.closest("button");
+    if(button){
+      if(button.name === "save_new_name"){
+        const newName = modal_change_image_name_input.value.trim();
+        const imageId = modal_change_image_name.dataset.pictureId;
+        if(newName === ""){
+          ShowMessage("Please enter image name.");
+          return;
+        }
+        changePictureName(imageId, newName);
+      } else if (button.name==="close_dialog"){
+         modal_change_image_name.close();
+      }
+    }
+  });
+}
 
 
 if(modal_add_new_image){
@@ -459,7 +480,12 @@ function saveImageName(new_name,image_id){
   console.log(new_name);
   const xhttp = new XMLHttpRequest();
       xhttp.onload = function() {
-       ShowMessage("Image name has been changed!");  
+        if (this.status === 200) {
+          ShowMessage("Image name has been changed!");
+        } else {
+          console.error("Save image name failed:", this.status, this.responseText);
+          ShowMessage("Error: image name could not be changed!");
+        }
       }
       
     xhttp.open("POST", "picture_name.php",true);
@@ -520,6 +546,7 @@ function ShowImagesByGallery(galleryId){
   xhttp.onreadystatechange = function() {
     if (this.readyState == 4 && this.status == 200) {
       document.querySelector(".gallery_wrap").innerHTML = this.responseText;
+      currentGalleryId = galleryId;
     }
   };
   xhttp.open("GET", "pictures_by_gallery.php?gallery_id="+galleryId, true);
@@ -614,7 +641,10 @@ function CreateContextMenu(event, imageId) {
   const menu = document.createElement("div");
   menu.className = "custom-context-menu";
   
-  const options = ["View", "Add comment", "Delete", "Add to gallery", "Delete from gallery"];
+  const options = ["Change image name", "View", "Add comment", "Delete", "Add to gallery"];
+  if (currentGalleryId) {
+    options.push("Delete from gallery");
+  }
   
   options.forEach(label => {
     const item = document.createElement("div");
@@ -622,7 +652,12 @@ function CreateContextMenu(event, imageId) {
     item.textContent = label;
     
     item.onclick = () => {
-      if (label === "View") {
+      if( label === "Change image name"){
+        modal_change_image_name.dataset.pictureId = imageId;
+        modal_change_image_name_input.value = "";
+        getImageName(imageId);
+        modal_change_image_name.showModal();
+      } else if (label === "View") {
         sessionStorage.setItem("picture_id", imageId);
         window.location.href = `image.php?image_id=${imageId}`;
       } else if (label === "Add comment") {
@@ -633,8 +668,7 @@ function CreateContextMenu(event, imageId) {
         sessionStorage.setItem("image_id", imageId);
         modal_change_gallery?.showModal?.();
       } else if (label === "Delete from gallery") {
-        const galleryId = sessionStorage.getItem("gallery_id");
-        if (galleryId) removeImageFromGallery(imageId, galleryId);
+        removeImageFromGallery(imageId, currentGalleryId);
       }
       menu.remove();
     };
@@ -719,6 +753,54 @@ function removeImageFromGallery(imageId, galleryId) {
   };
   const data = "image_id=" + encodeURIComponent(imageId) + "&gallery_id=" + encodeURIComponent(galleryId);
   xhttp.open("POST", "images_remove_from_gallery.php", true);
+  xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+  xhttp.send(data);
+}
+
+function getImageName(imageId){
+  const xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState !== 4) return;
+    if (this.status !== 200) {
+      console.error("Get image name failed:", this.status, this.responseText);
+      return;
+    }
+    try {
+      const response = JSON.parse(this.responseText);
+      if (response.success) {
+        modal_change_image_name_input.value = response.message ?? "";
+        modal_change_image_name_input.select();
+      }
+    } catch (e) {
+      console.error("Invalid JSON:", this.responseText);
+    }
+  };
+  xhttp.open("GET", "images_picture_name_get.php?image_id=" + encodeURIComponent(imageId), true);
+  xhttp.send();
+}
+
+function changePictureName(imageId, imageName){
+  const xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState !== 4) return;
+
+    let response = null;
+    try {
+      response = JSON.parse(this.responseText);
+    } catch (e) {
+      // server nevratil JSON (napr. PHP chyba)
+    }
+
+    if (this.status === 200 && response && response.success) {
+      ShowMessage("Image name has been changed!");
+      modal_change_image_name.close();
+    } else {
+      console.error("Change image name failed:", this.status, this.responseText);
+      ShowMessage(response && response.message ? response.message : "Error: image name could not be changed!");
+    }
+  };
+  const data = "image_id=" + encodeURIComponent(imageId) + "&image_name=" + encodeURIComponent(imageName);
+  xhttp.open("POST", "images_image_name_change.php", true);
   xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
   xhttp.send(data);
 }

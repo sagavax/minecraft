@@ -129,3 +129,19 @@
         </button>
     </div>
 </dialog><!-- add_new_image -->
+
+
+<dialog class="modal_change_image_name">
+    <div class="change_image_name_wrap">
+        <div class="change_image_name_header">Change image name:</div>
+        <input type="text" autocomplete="off" name="image_name">
+        <div class="action">
+            <button type="button" name="save_new_name" title="save new name">
+                <i class="fa fa-save"></i>
+            </button>
+            <button type="button" name="close_dialog" title="close dialog">
+                <i class="fa fa-times"></i>
+            </button>
+        </div><!-- action -->
+    </div>
+</dialog>

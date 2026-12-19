@@ -1,8 +1,17 @@
 <?php include "includes/dbconnect.php";
 
+if (!isset($_POST['picture_title'], $_POST['image_id'])) {
+    http_response_code(400);
+    die("Missing parameters");
+}
 
-$image_name = $_POST['picture_title'];
-$image_id = $_POST['image_id'];
+$image_name = trim($_POST['picture_title']);
+$image_id = (int)$_POST['image_id'];
 
-$update_title="UPDATE pictures SET picture_title='$image_name' WHERE picture_id=$image_id";
- $result=mysqli_query($link, $update_title);
+$stmt = mysqli_prepare($link, "UPDATE pictures SET picture_title=? WHERE picture_id=?");
+mysqli_stmt_bind_param($stmt, "si", $image_name, $image_id);
+if (!mysqli_stmt_execute($stmt)) {
+    http_response_code(500);
+    die(mysqli_error($link));
+}
+mysqli_stmt_close($stmt);
