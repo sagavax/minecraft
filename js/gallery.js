@@ -3,7 +3,7 @@ const gallery_item = document.querySelector(".gallery_item");
 const image_full_view = document.querySelector(".image_full_view"); //image_full_view
 
 const modal_change_modpack = document.querySelector(".modal_change_modpack"); 
-
+const image_galleries_list = document.querySelector(".image_galleries_list");
 const modal_change_gallery = document.querySelector(".modal_change_gallery");
 const modal_change_gallery_input = document.querySelector(".modal_change_gallery input");
 const modal_change_gallery_close_button = document.querySelector(".modal_change_gallery button[name='close_gallery_modal']");
@@ -21,6 +21,21 @@ const modal_add_new_image = document.querySelector(".modal_add_new_image");
 
 // ID galerie, ktorej obrazky su prave zobrazene; null = zobrazene vsetky obrazky
 let currentGalleryId = null;
+
+if(image_galleries_list){
+  image_galleries_list.addEventListener("click", function(event){
+    // krizik na zmazanie galerie riesi handler na .image_galleries
+    if (event.target.closest(".gallery_remove")) return;
+
+    const galleryItem = event.target.closest(".gallery_list_item[gallery-id]");
+    if(galleryItem){
+      const galleryId = galleryItem.getAttribute("gallery-id");
+      sessionStorage.setItem("gallery_id", galleryId);
+      ShowImagesInGallery(galleryId);
+    }
+  });
+}
+
 
 if(modal_change_image_name){
   modal_change_image_name.addEventListener("click", function(event){
@@ -121,34 +136,8 @@ image_galleries.addEventListener("click", function(event) {
       modal_new_gallery.show();
     } 
   }
-  if (event.target.tagName === "DIV" && event.target.hasAttribute("gallery-id")) {
-    const galleryId = event.target.getAttribute("gallery-id");
-    sessionStorage.setItem("gallery_id", galleryId);
-    ShowImagesByGallery(galleryId);
-  } else if (event.target.tagName === "DIV" && event.target.classList.contains("gallery_name")) {
-    const nameEl = event.target;
-    const galleryId = nameEl.closest(".gallery_list_item").getAttribute("gallery-id");
-    ShowImagesByGallery(galleryId);
-    //alert("klikol som na galeriu.");
-   /*  const originalName = nameEl.innerText.trim();
-
-    nameEl.contentEditable = "true";
-    nameEl.focus();
-
-    nameEl.addEventListener("blur", function saveOnBlur() {
-        nameEl.contentEditable = "false";
-        nameEl.removeEventListener("blur", saveOnBlur);
-
-        const newName = nameEl.innerText.trim();
-
-        if (newName && newName !== originalName) {
-            updateGalleryName(galleryId, newName);
-        } else {
-            nameEl.innerText = originalName;
-        } 
-    });*/
-    
-  } else if(event.target.tagName === "DIV" && event.target.classList.contains("gallery_remove")) {
+  // klik na galeriu (nacitanie obrazkov) riesi listener na .image_galleries_list
+  if(event.target.tagName === "DIV" && event.target.classList.contains("gallery_remove")) {
     const galleryId = event.target.closest(".gallery_list_item").getAttribute("gallery-id");
     console.log(galleryId);
     deleteGallery(galleryId);
@@ -801,6 +790,25 @@ function changePictureName(imageId, imageName){
   };
   const data = "image_id=" + encodeURIComponent(imageId) + "&image_name=" + encodeURIComponent(imageName);
   xhttp.open("POST", "images_image_name_change.php", true);
+  xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+  xhttp.send(data);
+}
+
+
+function ShowImagesInGallery(galleryId){
+  const xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState !== 4) return;
+    if (this.status !== 200) {
+      console.error("Show images in gallery failed:", this.status, this.responseText);
+      ShowMessage("Error: gallery images could not be loaded!");
+      return;
+    }
+    gallery_wrap.innerHTML = this.responseText;
+    currentGalleryId = galleryId;
+  };
+  const data = "gallery_id=" + encodeURIComponent(galleryId);
+  xhttp.open("POST", "gallery_images_list.php", true);
   xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
   xhttp.send(data);
 }
