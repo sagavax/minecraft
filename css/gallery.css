@@ -562,3 +562,7 @@ button[name="remove_from_gallery"]:hover {
 .gallery_search_input_wrap input {
     margin-top: 0;
 }
+
+.picture_info {
+    width: 100%;
+}
