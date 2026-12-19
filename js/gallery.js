@@ -697,11 +697,27 @@ function removeImage(imageId) {
 function removeImageFromGallery(imageId, galleryId) {
   const xhttp = new XMLHttpRequest(); 
    xhttp.onreadystatechange = function() {
-    if (this.readyState == 4 && this.status == 200) {
-      ShowMessage("Image has been from gallery!");      
+    if (this.readyState !== 4) return;
+
+    let response = null;
+    try {
+      response = JSON.parse(this.responseText);
+    } catch (e) {
+      // PHP die() vracia obycajny text, nie JSON
+    }
+
+    if (this.status === 200 && response && response.success) {
+      ShowMessage("Image has been removed from gallery!");
+      const imageElement = document.getElementById(imageId);
+      if (imageElement) {
+        imageElement.remove();
+      }
+    } else {
+      console.error("Remove from gallery failed:", this.status, this.responseText);
+      ShowMessage("Error: image could not be removed from gallery!");
     }
   };
-  const data = "image_id=" + encodeURIComponent(imageId) + "gallery_id=" + encodeURIComponent(galleryId);
+  const data = "image_id=" + encodeURIComponent(imageId) + "&gallery_id=" + encodeURIComponent(galleryId);
   xhttp.open("POST", "images_remove_from_gallery.php", true);
   xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
   xhttp.send(data);
