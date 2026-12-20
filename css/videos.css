@@ -667,6 +667,10 @@
 .video_details_name_wrap {
     display: flex;
     margin-bottom:10px;
+    border: 1px #fdf376 solid;
+    border-radius: 5px;
+    padding: 15px;
+    gap:10px;
 }
 
 .video_details_name_wrap button[name="save_chnages"]{
@@ -681,20 +685,25 @@
     align-items: center;
     font-weight: bold;
     box-sizing: border-box;
-    padding: 15px;
-    border: 1px #fdf376 solid;
-    border-radius: 5px;
+    
+    
 }
 
 .new_comment {
     display: flex;
+    align-items: center;
     width: 100%;
     gap:10px;
-    border: 1px #fdf376 solid;
+    height: 55px;
+    border-radius: 5px;
+    padding:15px;
 }
 
 .new_comment input {
+    display: flex;
     width: 80%;
+    border: 1px #fdf376 solid;
+    flex: 1;
 }
 
 .video_details {
@@ -817,8 +826,8 @@
     padding:5px;
     padding-right: 10px;
     justify-content: flex-end;
-
-    /* margin-bottom: 10px */
+    margin-top: 10px;
+    margin-bottom: 10px
 }
 
 
@@ -834,33 +843,9 @@
     margin-bottom: 10px;
    }
 
- .new_comment button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #0f2031;
-    background: #fdf376;
-    border: 1px #fdf376 solid;
-    cursor: pointer;
-}
-
-
 .new_comment button:active {
     outline: none;
     opacity: 0.8;
-}
-
-.video_comments ul,
-#video_comments ul {
-    padding: 0;
-    margin: 0;
-    width: 100%;
-    list-style: none;
-}
-
-.video_comments ul li,
-#video_comments ul li {
-    width: 100%;
 }
 
 .date_ago {
@@ -884,6 +869,10 @@
     background: #fdf376;
     border: 1px #fdf376 solid;
     cursor: pointer;
+    font-size: 18px;
+    height: 45px;
+    padding: 6px 14px;
+    border-radius: 5px;
 }
 
 .action_back button {
@@ -933,4 +922,36 @@
 #add_new_video_note_modal.show-modal {
     visibility: visible;
     transition: .4s;
+}
+
+.comment {
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    border: #fdf376 1px solid;
+    position: relative;
+    min-height: 110px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    padding:15px;
+    background-color: #2a4866;
+    font-family: 'Noto Sans', sans-serif;
+    border-radius: 5px;
+}
+
+.comment_footer button {
+    height:25px;
+    width:25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: 5px;
+    right:5px;
+}
+
+.video_tags_list {
+    border:1px #fdf376 solid;
+    border-radius: 5px;
+    padding:15px;
 }
