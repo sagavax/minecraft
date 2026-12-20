@@ -45,7 +45,7 @@
             //show save changes 
             document.querySelector("button[name='save_chnages']").style.display = "none";
             
-            alert("Video title has been changed");
+            //alert("Video title has been changed");
             console.log("save changes");
         }
     }
