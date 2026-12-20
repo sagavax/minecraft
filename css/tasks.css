@@ -9,7 +9,6 @@
 .task_category,
 .subtask,
 .subtask_action,
-#new_task,
 .task_completed,
 .subtasks,
 .new_task_textarea,
@@ -36,6 +35,7 @@
 .new_task {
     box-sizing: border-box;
     padding: 3px;
+   
 }
 
 .new_task_selects_wrap select {
@@ -85,18 +85,37 @@
     height: 19%;
 }
 
-#new_task {
-    box-sizing: border-box;
-    width: 100%;
-}
 
-#new_task {
-    padding: 5px;
-}
 
 #new_task form {
     width: 100%;
 }
+
+#new_vanilla_task {
+    background: #0f2031;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    flex-direction: column;
+    border: 1px #fdf376 solid;
+    border-radius: 6px;
+    padding:15px;
+}
+
+#new_task {
+    box-sizing: border-box;
+    width: 100%;
+    height: 400px;
+    top: 35%;
+    left: 25%;
+    flex-direction: column;
+    margin-bottom: 10px;
+    padding: 5px;
+    background-color: #2a4866;
+    border: 1px #fdf376 solid;
+    border-radius: 6px;
+}
+
+
 
 #task_edit{
     background: #0f2031;
@@ -208,14 +227,6 @@
 .subtask_text_input {
     width: 92%;
     border: 1px solid #ededed;
-}
-
-#new_task {
-    padding: 15px;
-    box-sizing: border-box;
-    border: 1px #fdf376 solid;
-    background: #0f2031;
-    border-radius: 6px;
 }
 
 #new_task textarea {
@@ -382,22 +393,6 @@
     box-sizing: border-box;
 }
 
-#new_task, #new_vanilla_task {
-    background: #0f2031;
-    box-sizing: border-box;
-    margin-bottom: 10px;
-    flex-direction: column;
-    border: 1px #fdf376 solid;
-    border-radius: 6px;
-    padding:15px;
-}
-
-#new_task {
-    width: 50%;
-    height:400px;
-    top:35%;
-    left:25%;
-}
 
 
 #new_vanilla_task {
