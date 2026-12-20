@@ -12,10 +12,10 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Minecraft IS</title>
+    <title>Minecraft IS - notes</title>
     <link href='https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,700,700italic,400italic' rel='stylesheet' type='text/css'>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="css/tasks.css?<?php echo time(); ?>">
+    <link rel="stylesheet" href="css/notes.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="css/style.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="css/message.css?<?php echo time(); ?>">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.1/css/all.css">
@@ -49,36 +49,25 @@
             </div><!--new note header -->
 
             <form action="" method="POST" accept-charset="utf-8" class="new_note_form">
-                    <div class="field_group">
-                        <i class="fa fa-heading field_icon"></i>
                         <input type="text" name="note_title" placeholder="Title" value="" autocomplete="off">
-                    </div>
-                    <div class="field_group field_group_textarea">
-                        <i class="fa fa-align-left field_icon"></i>
                         <textarea name="note_text" placeholder="Write your note here..."></textarea>
-                    </div>
-                    <div class="field_group field_group_select">
-                        <i class="fa fa-cubes field_icon"></i>
                         <select name="modpack">
-                        <?php
-                        //echo "modpack:".$modpack_id;
+                          <?php
+                          //echo "modpack:".$modpack_id;
 
-                        echo "<option value=0> -- Select modpack -- </option>";
-                        $sql="SELECT * from modpacks ORDER BY modpack_id ASC";
-                        $result=mysqli_query($link, $sql) or die(mysqli_error($link));
-                        while ($row = mysqli_fetch_array($result)) {
-                            $modpack_id=$row['modpack_id'];
-                            $modpack_name=$row['modpack_name'];
-                        echo "<option value=$modpack_id>$modpack_name</option>";
-                        }
-                     ?>
+                          echo "<option value=0> -- Select modpack -- </option>";
+                          $sql="SELECT * from modpacks ORDER BY modpack_id ASC";
+                          $result=mysqli_query($link, $sql) or die(mysqli_error($link));
+                          while ($row = mysqli_fetch_array($result)) {
+                              $modpack_id=$row['modpack_id'];
+                              $modpack_name=$row['modpack_name'];
+                          echo "<option value=$modpack_id>$modpack_name</option>";
+                          }
+                        ?>
                         </select>
-                    </div>
-
                   <div class="note_action">
                     <button name='note_add' type='submit' class='button small_button'><i class="fa fa-plus"></i> Add note</button>
                 </div><!--- note action --->
-
               </form>
 
             </div><!-- new note -->
