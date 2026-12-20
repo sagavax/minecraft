@@ -3808,7 +3808,7 @@ td.zakladna_popis {
     box-sizing: border-box;
 }
 
-.action_back button, .new_comment button {
+.action_back button {
     display: flex;
     align-items: center;
     justify-content: center;
