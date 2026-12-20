@@ -5596,7 +5596,7 @@ input[name="search_mods"] {
    }
 
 
-   .inner_layer, .inner_comment_layer, .inner_tags_layer, .inner_new_gallery_layer, .new_base_inner_layer,.add_news_inner_layer {
+   .inner_layer, .inner_comment_layer, .inner_tags_layer, .new_base_inner_layer,.add_news_inner_layer {
     display: flex;
     justify-content: center;
     position: relative;
@@ -5633,14 +5633,7 @@ input[name="search_mods"] {
         padding:10px;
     }
 
-    .inner_new_gallery_layer select {
-        border: 1px #d1d1d1 solid;
-        background: #eff3f4;
-        margin-top: 10px;
-        width: 100%;
-        height: 45px;
-    }
-
+   
    .inner_layer ul {
     width:100%;
     height:100%;
