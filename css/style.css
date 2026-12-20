@@ -3800,65 +3800,7 @@ td.zakladna_popis {
     justify-content: center;    
 }
 
-.action_back {
-    display: flex;
-    height: 50px;
-    align-items: center;
-    justify-content: flex-end;
-    box-sizing: border-box;
-}
 
-.action_back button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #0f2031;
-    background: #fdf376;
-    border: 1px #fdf376 solid;
-    cursor: pointer;
-}
-
-.action_back button {
-    font-size: 18px;
-    height: 45px;
-    padding: 6px 14px;
-    border-radius: 5px;
-    gap: 5px;
-    width: 110px;
-    margin-right: 10px;
-}
-
-.action_back a:hover,
-.action_back button:hover {
-    opacity: 0.8;;
-}
-
-
-#add_new_video_note_modal {
-    visibility: hidden;
-    padding: 10px;
-    box-sizing: border-box;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    height: 160px;
-    width: 60%;
-    border: 1px #d1d1d1 solid;
-    z-index: 1000;
-    background: #fff;
-    box-shadow: 5px 5px 30px rgb(0 0 0 / 20%);
-}
-
-#add_new_video_note_modal textarea {
-    border: 1px #d1d1d1 solid;
-    background: #eff3f4;
-}
-
-#add_new_video_note_modal.show-modal {
-    visibility: visible;
-    transition: .4s;
-}
 
 
 #modal_header {

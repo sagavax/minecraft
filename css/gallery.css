@@ -651,3 +651,33 @@ button[name="remove_from_gallery"]:hover {
         padding:10px;
         border-radius: 5px;
     }
+
+.action_back {
+    display: flex;
+    height: 50px;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+}
+
+.action_back button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f2031;
+    background: #fdf376;
+    border: 1px #fdf376 solid;
+    cursor: pointer;
+    font-size: 18px;
+    height: 45px;
+    padding: 6px 14px;
+    border-radius: 5px;
+    gap: 5px;
+    width: 110px;
+    margin-right: 10px;
+}
+
+.action_back a:hover,
+.action_back button:hover {
+    opacity: 0.8;
+}
