@@ -3,6 +3,8 @@
     include "includes/dbconnect.php";
     include "includes/functions.php";
 
+    $video_id = (int)($_GET['video_id'] ?? 0);
+
      $video_comments = "SELECT * from video_comments where video_id=$video_id";
                 
     $result_comments = mysqli_query($link, $video_comments);
