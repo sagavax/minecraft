@@ -185,9 +185,7 @@
             xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
               document.querySelector(".video_comments").innerHTML = this.responseText;
-              const info_message = document.querySelector(".comments_info_message");
-              info_message.classList.add("comments_info_message_active");
-              info_message.innerText = "comments reloaded...";
+              show_comments_info_message("comments reloaded...");
             }
           };
           const video_id=sessionStorage.getItem('video_id');
@@ -360,4 +358,21 @@ function sortVideosTagsByLetters(letterButton){
 
 function go_back(){
   window.history.back();
+}
+
+let comments_info_timeout = null;
+
+function show_comments_info_message(text) {
+  const info_message = document.querySelector(".comments_info_message");
+  if (!info_message) return;
+
+  info_message.innerText = text;
+  info_message.classList.add("comments_info_message_active");
+
+  // pri opakovanom volani zrus predchadzajuce skrytie
+  clearTimeout(comments_info_timeout);
+  comments_info_timeout = setTimeout(() => {
+    info_message.classList.remove("comments_info_message_active");
+    info_message.innerText = "";
+  }, 3000);
 }
