@@ -185,6 +185,9 @@
             xhttp.onreadystatechange = function() {
             if (this.readyState == 4 && this.status == 200) {
               document.querySelector(".video_comments").innerHTML = this.responseText;
+              const info_message = document.querySelector(".comments_info_message");
+              info_message.classList.add("comments_info_message_active");
+              info_message.innerText = "comments reloaded...";
             }
           };
           const video_id=sessionStorage.getItem('video_id');

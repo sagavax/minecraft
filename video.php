@@ -129,7 +129,8 @@ while ($row = mysqli_fetch_array($result)) {
                   echo "</div>";
 
                 }
-                echo "</div>"; 
+                echo "</div>"; //comment
+                echo "<div class='comments_info_message'></div>";
                 echo "<div class='new_comment'><input type='text' name='video_comment' id='video_comment' autocomplete='off'><button name='add_comment' type='button'><i class='fa fa-plus'></i></button></div></div>";
                 echo "<div class='action_back'><button onclick='reload_comments();' ><i class='fas fa-sync'></i> Reload</button> <button type='button' onclick='go_back();'><i class='fas fa-angle-left'></i>Back</button></div>";
                 echo "</div>"; // div video comments_wrap
