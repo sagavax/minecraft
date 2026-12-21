@@ -188,7 +188,7 @@
             }
           };
           const video_id=sessionStorage.getItem('video_id');
-          xhttp.open("GET", "load_comments.php?video_id="+video_id, true);
+          xhttp.open("GET", "video_comments_reload.php?video_id="+video_id, true);
           xhttp.send();
           }
 
