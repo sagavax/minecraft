@@ -164,6 +164,8 @@
 
                 // Clear input field after successful comment submission
                 document.querySelector('#video_comment').value = '';
+
+                show_comments_info_message("comment added...");
               } else {
                 console.error("Failed to post comment:", response.statusText);
               }
