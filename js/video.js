@@ -354,3 +354,7 @@ function sortVideosTagsByLetters(letterButton){
   // Send the request with data (assuming `data` is defined elsewhere)
   xhttp.send(data);
 }
+
+function go_back(){
+  window.history.back();
+}
