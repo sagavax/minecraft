@@ -230,7 +230,7 @@
             var xhttp = new XMLHttpRequest();
             xhttp.onreadystatechange = function() {
                 if (this.readyState == 4 && this.status == 200) {
-                  alert("Komment bol vymazany!");
+                  show_comments_info_message("comment removed...");
                   var parent = document.querySelector(".video_comments");
                   var commentToDelete = parent.querySelector('.comment[data-id="' + commId + '"]');
                   
