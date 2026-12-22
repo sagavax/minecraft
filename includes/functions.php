@@ -862,7 +862,7 @@ function GetCountIdeaComments(int $idea_id){
               }
           }
 		//print_r($data);
-		 return  $data[0]['count'];  
+		 return (int)($data['count'] ?? $data[0]['count'] ?? 0);  
 }
 
 
@@ -914,7 +914,7 @@ function GetCountBugComments(int $bug_id){
               }
           }
 		//print_r($data);
-		 return  $data[0]['count'];;			
+		 return (int)($data['count'] ?? $data[0]['count'] ?? 0);			
 }
 
 
