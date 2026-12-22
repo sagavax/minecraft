@@ -125,6 +125,7 @@
           event.preventDefault();
           comment_text.innerHTML = comment_text.dataset.originalHtml;
           comment_text.blur();
+          show_comments_info_message("comment edit canceled...");
         }
       })
 
