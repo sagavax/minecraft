@@ -832,7 +832,7 @@ function GetCountIdeaComments(int $idea_id){
           $api_host = "https://bugbuster.tmisura.sk";
       }
 
-      $apiUrl = 'http://localhost/bugbuster/api/api.php?endpoint=idea_comments_count&idea_id='.$idea_id;
+      $apiUrl = $api_host . '/api/api.php?endpoint=idea_comments_count&idea_id=' . $idea_id;
     
       $ch = curl_init();
 
@@ -884,7 +884,7 @@ function GetCountBugComments(int $bug_id){
           $api_host = "https://bugbuster.tmisura.sk";
       }
 
-      $apiUrl = 'http://localhost/bugbuster/api/api.php?endpoint=idea_comments_count&idea_id='.$bug_id;
+      $apiUrl = $api_host . '/api/api.php?endpoint=bug_comments_count&bug_id=' . $bug_id;
     
       $ch = curl_init();
 
