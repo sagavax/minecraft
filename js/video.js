@@ -97,6 +97,7 @@
         const comment_text = event.target.closest(".comment_text");
         if(comment_text && comment_text.contentEditable !== "true"){
           comment_text.dataset.original = comment_text.innerText;
+          comment_text.dataset.originalHtml = comment_text.innerHTML;
           comment_text.contentEditable = "true";
           comment_text.focus();
           comment_text.style.backgroundColor = "#2C2A20";
@@ -112,12 +113,17 @@
       })
 
       // Enter ukonci editaciu -> focusout nizsie komentar ulozi (Shift+Enter = novy riadok)
+      // Escape vrati povodny text -> focusout nic neulozi, lebo text je nezmeneny
       video_comments.addEventListener("keydown", function(event){
         const comment_text = event.target.closest(".comment_text");
         if(!comment_text || comment_text.contentEditable !== "true") return;
 
         if(event.key === "Enter" && !event.shiftKey){
           event.preventDefault();
+          comment_text.blur();
+        } else if(event.key === "Escape"){
+          event.preventDefault();
+          comment_text.innerHTML = comment_text.dataset.originalHtml;
           comment_text.blur();
         }
       })
@@ -134,7 +140,7 @@
         const original = comment_text.dataset.original;
 
         if(new_text === ""){
-          comment_text.innerText = original;
+          comment_text.innerHTML = comment_text.dataset.originalHtml;
           show_comments_info_message("comment cannot be empty...");
           return;
         }
