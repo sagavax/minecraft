@@ -937,6 +937,21 @@
     background-color: #2a4866;
     font-family: 'Noto Sans', sans-serif;
     border-radius: 5px;
+    flex:1;
+}
+
+.comment_text {
+    min-height: 60px;
+    display: flex;
+    box-sizing: border-box;
+    padding:10px;
+}
+
+.comment_footer {
+    height:35px;
+    display: flex;
+    align-items: center;
+    justify-content: end;
 }
 
 .comment_footer button {
@@ -945,14 +960,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    position: absolute;
+
+    /* position: absolute; */
     bottom: 5px;
     right:5px;
-}
-
-.comment_footer {
-    position: absolute;
-    bottom:0;
 }
 
 .video_tags_list {

@@ -111,6 +111,17 @@
             }
       })
 
+      // Enter ukonci editaciu -> focusout nizsie komentar ulozi (Shift+Enter = novy riadok)
+      video_comments.addEventListener("keydown", function(event){
+        const comment_text = event.target.closest(".comment_text");
+        if(!comment_text || comment_text.contentEditable !== "true") return;
+
+        if(event.key === "Enter" && !event.shiftKey){
+          event.preventDefault();
+          comment_text.blur();
+        }
+      })
+
       // ulozenie komentara po opusteni editacie (focusout prebublava, blur nie)
       video_comments.addEventListener("focusout", function(event){
         const comment_text = event.target.closest(".comment_text");
