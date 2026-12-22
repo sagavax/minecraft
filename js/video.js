@@ -95,7 +95,8 @@
 
       video_comments.addEventListener("click", function(event){
         const comment_text = event.target.closest(".comment_text");
-        if(comment_text){
+        if(comment_text && comment_text.contentEditable !== "true"){
+          comment_text.dataset.original = comment_text.innerText;
           comment_text.contentEditable = "true";
           comment_text.focus();
           comment_text.style.backgroundColor = "#2C2A20";
@@ -106,9 +107,31 @@
                   const buttonId = event.target.closest(".comment").getAttribute("data-id"); 
                   console.log(buttonId);  
                   removeComment(buttonId);
-              
+
             }
-      })   
+      })
+
+      // ulozenie komentara po opusteni editacie (focusout prebublava, blur nie)
+      video_comments.addEventListener("focusout", function(event){
+        const comment_text = event.target.closest(".comment_text");
+        if(!comment_text || comment_text.contentEditable !== "true") return;
+
+        comment_text.contentEditable = "false";
+        comment_text.style.backgroundColor = "";
+
+        const new_text = comment_text.innerText.trim();
+        const original = comment_text.dataset.original;
+
+        if(new_text === ""){
+          comment_text.innerText = original;
+          show_comments_info_message("comment cannot be empty...");
+          return;
+        }
+        if(new_text === original.trim()) return;
+
+        const comm_id = comment_text.closest(".comment").getAttribute("data-id");
+        update_comment(comm_id, new_text);
+      })
 
               
           function listenForDoubleClick(element) {
@@ -216,19 +239,21 @@
           xhttp.send();
           }
     
-          function update_comment(comm_id,content){
-            //var comm_id = this.getAttribute("data-id");
-          //var element = document.getElementById(obj_id);
-          //console.log(comm_id); 
-          
-            //console.log(content);
-          var url= "update_comment.php?comm_id="+encodeURIComponent(comm_id)+"&comment="+encodeURIComponent(content);
-          //var url= "update_base_descr.php?base_id="+encodeURIComponent(base_id);
-          var xhttp = new XMLHttpRequest();
-                  xhttp.open("POST", url, true);
-                  xhttp.send();
-
-          //ajax update content
+          function update_comment(comm_id, content){
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+              if (this.readyState == 4) {
+                if (this.status == 200) {
+                  show_comments_info_message("comment updated...");
+                } else {
+                  show_comments_info_message("comment update failed...");
+                }
+              }
+            };
+            var data = "comm_id="+encodeURIComponent(comm_id)+"&comment="+encodeURIComponent(content);
+            xhttp.open("POST", "video_comment_update.php", true);
+            xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhttp.send(data);
           }
 
           function removeComment(commId){

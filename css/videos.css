@@ -950,6 +950,11 @@
     right:5px;
 }
 
+.comment_footer {
+    position: absolute;
+    bottom:0;
+}
+
 .video_tags_list {
     border:1px #fdf376 solid;
     border-radius: 5px;
