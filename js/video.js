@@ -94,7 +94,13 @@
       
 
       video_comments.addEventListener("click", function(event){
-          if(event.target.tagName==="BUTTON" || event.target.tagName==="I"){
+        const comment_text = event.target.closest(".comment_text");
+        if(comment_text){
+          comment_text.contentEditable = "true";
+          comment_text.focus();
+          comment_text.style.backgroundColor = "#2C2A20";
+        }
+        if(event.target.tagName==="BUTTON" || event.target.tagName==="I"){
                   //alert("remove");    
                   console.log("remove...");
                   const buttonId = event.target.closest(".comment").getAttribute("data-id"); 
